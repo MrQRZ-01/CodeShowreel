@@ -11,7 +11,6 @@
 :root {
     --bg: #090b10;
     --surface: #11151d;
-    --surface-hover: #171d28;
     --border: rgba(255,255,255,.09);
     --text: #e8edf5;
     --muted: #8993a3;
@@ -74,18 +73,37 @@ main {
 .intro h1 {
     font-size: clamp(30px, 5vw, 46px);
     letter-spacing: -1.5px;
-    margin-bottom: 13px;
 }
 
 .intro h1 span {
     color: var(--accent);
 }
 
-.intro p {
+/* FILTERS */
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 35px;
+}
+
+.filter {
+    padding: 11px 19px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: transparent;
     color: var(--muted);
-    font-size: 14px;
-    line-height: 1.8;
-    max-width: 600px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: .2s;
+}
+
+.filter:hover,
+.filter.active {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: rgba(56,220,203,.06);
 }
 
 /* SECTION TITLE */
@@ -116,7 +134,7 @@ main {
     gap: 22px;
 }
 
-.video-card {
+.project-card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 9px;
@@ -126,10 +144,9 @@ main {
     animation: appear .5s ease both;
 }
 
-.video-card:hover {
+.project-card:hover {
     transform: translateY(-5px);
     border-color: rgba(56,220,203,.4);
-    background: var(--surface-hover);
 }
 
 .thumbnail {
@@ -143,10 +160,11 @@ main {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: block;
     transition: .4s;
 }
 
-.video-card:hover .thumbnail img {
+.project-card:hover .thumbnail img {
     transform: scale(1.04);
 }
 
@@ -180,40 +198,9 @@ main {
     transition: .2s;
 }
 
-.video-card:hover .play-icon {
+.project-card:hover .play-icon {
     background: var(--accent);
     color: #071010;
-}
-
-.card-content {
-    padding: 18px;
-}
-
-.card-title {
-    font-size: 16px;
-    font-weight: 700;
-    margin-bottom: 8px;
-}
-
-.card-description {
-    font-size: 12px;
-    color: var(--muted);
-    line-height: 1.6;
-}
-
-.card-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 17px;
-    padding-top: 13px;
-    border-top: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 10px;
-}
-
-.watch {
-    color: var(--accent);
 }
 
 /* EMPTY STATE */
@@ -233,7 +220,7 @@ main {
     position: fixed;
     inset: 0;
     z-index: 100;
-    background: rgba(0,0,0,.88);
+    background: rgba(0,0,0,.90);
     backdrop-filter: blur(12px);
     display: none;
     align-items: center;
@@ -258,13 +245,8 @@ main {
 .modal-header {
     padding: 18px 22px;
     display: flex;
-    justify-content: space-between;
-    align-items: center;
+    justify-content: flex-end;
     border-bottom: 1px solid var(--border);
-}
-
-.modal-title {
-    font-size: 15px;
 }
 
 .close {
@@ -277,33 +259,17 @@ main {
 
 .modal video {
     width: 100%;
-    max-height: 70vh;
+    max-height: 75vh;
     display: block;
     background: #000;
 }
 
-.modal-info {
-    padding: 17px 22px;
-}
-
-.modal-info p {
-    color: var(--muted);
-    font-size: 12px;
-    margin-top: 8px;
-    line-height: 1.7;
-}
-
-/* FOOTER */
-
-footer {
-    max-width: 1250px;
-    margin: auto;
-    padding: 25px 30px;
-    border-top: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 11px;
-    display: flex;
-    justify-content: space-between;
+.modal-image {
+    width: 100%;
+    max-height: 80vh;
+    object-fit: contain;
+    display: block;
+    background: #080a0f;
 }
 
 /* ANIMATIONS */
@@ -360,6 +326,17 @@ footer {
     }
 }
 
+footer {
+    max-width: 1250px;
+    margin: auto;
+    padding: 25px 30px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 11px;
+    display: flex;
+    justify-content: space-between;
+}
+
 </style>
 </head>
 
@@ -376,28 +353,45 @@ footer {
 
     <section class="intro">
         <h1>Project <span>Showcase.</span></h1>
-
-        <p>
-            A collection of practical development work,
-            gameplay systems and technical implementations.
-            Select a project to watch its demonstration.
-        </p>
     </section>
 
+    <!-- CATEGORY FILTERS -->
+
+    <div class="filters">
+
+        <button class="filter active" data-filter="all">
+            All Projects
+        </button>
+
+        <button class="filter" data-filter="3d">
+            3D & Renders
+        </button>
+
+        <button class="filter" data-filter="game">
+            Game Development
+        </button>
+
+        <button class="filter" data-filter="ui">
+            UI Design
+        </button>
+
+    </div>
+
     <div class="section-heading">
-        <h2>All Projects</h2>
+        <h2 id="sectionTitle">All Projects</h2>
+
         <span class="project-count" id="projectCount">
             00 PROJECTS
         </span>
     </div>
 
-    <!-- PROJECT GALLERY -->
+    <!-- GALLERY -->
 
     <div class="gallery" id="gallery"></div>
 
 </main>
 
-<!-- VIDEO PLAYER -->
+<!-- MEDIA MODAL -->
 
 <div class="modal" id="modal">
 
@@ -405,21 +399,13 @@ footer {
 
         <div class="modal-header">
 
-            <div class="modal-title" id="modalTitle">
-                Project Title
-            </div>
-
             <button class="close" id="closeModal">
                 &times;
             </button>
 
         </div>
 
-        <video id="mainPlayer" controls playsinline></video>
-
-        <div class="modal-info">
-            <p id="modalDescription"></p>
-        </div>
+        <div id="modalMedia"></div>
 
     </div>
 
@@ -432,64 +418,92 @@ footer {
 
 <script>
 
-/* ================================
+/* =================================
    PROJECT DATABASE
-================================ */
+
+   type:
+   image = image project
+   video = video project
+
+   category:
+   3d = 3D & Renders
+   game = Game Development
+   ui = UI Design
+================================= */
 
 const projects = [
 
+    // 3D PROJECTS
+
     {
-        title: "Inventory System",
-        description: "Gameplay inventory implementation and item management.",
-        video: "Videos/UnrealEngine/inventory.mp4",
+        title: "3D Environment",
+        category: "3d",
+        type: "image",
+        media: "Assets/Thumbnails/3d-environment.jpg"
+    },
+
+    // GAME DEVELOPMENT
+
+    {
+        title: "Gameplay Mechanics",
+        category: "game",
+        type: "video",
+        media: "Videos/UnrealEngine/gameplay.mp4",
         thumbnail: ""
     },
 
     {
         title: "Interaction System",
-        description: "Object interaction and gameplay functionality.",
-        video: "Videos/UnrealEngine/interaction.mp4",
+        category: "game",
+        type: "video",
+        media: "Videos/UnrealEngine/interaction.mp4",
         thumbnail: ""
     },
 
-    {
-        title: "Gameplay Mechanics",
-        description: "Gameplay mechanics implemented using O3DE.",
-        video: "Videos/O3DE/gameplay.mp4",
-        thumbnail: ""
-    },
+    // UI DESIGN
 
     {
-        title: "C++ Development",
-        description: "Software development and C++ programming demonstration.",
-        video: "Videos/Cpp/example.mp4",
-        thumbnail: ""
-    },
-
-    {
-        title: "Lua Scripting",
-        description: "Gameplay logic and scripting implementation.",
-        video: "Videos/Lua/example.mp4",
-        thumbnail: ""
+        title: "Game UI Design",
+        category: "ui",
+        type: "image",
+        media: "Assets/Thumbnails/game-ui.jpg"
     }
 
 ];
 
 
-/* ================================
-   RENDER PROJECTS
-================================ */
+/* CATEGORY NAMES */
+
+const categoryNames = {
+    all: "All Projects",
+    "3d": "3D & Renders",
+    game: "Game Development",
+    ui: "UI Design"
+};
+
+
+/* RENDER GALLERY */
 
 const gallery = document.getElementById("gallery");
+
+let currentFilter = "all";
 
 function renderProjects() {
 
     gallery.innerHTML = "";
 
-    document.getElementById("projectCount").textContent =
-        `${String(projects.length).padStart(2, "0")} PROJECTS`;
+    const filtered = projects.filter(project =>
+        currentFilter === "all" ||
+        project.category === currentFilter
+    );
 
-    if (projects.length === 0) {
+    document.getElementById("sectionTitle").textContent =
+        categoryNames[currentFilter];
+
+    document.getElementById("projectCount").textContent =
+        `${String(filtered.length).padStart(2, "0")} PROJECTS`;
+
+    if (filtered.length === 0) {
 
         gallery.innerHTML = `
             <div class="empty-state">
@@ -500,14 +514,19 @@ function renderProjects() {
         return;
     }
 
-    projects.forEach((project) => {
+    filtered.forEach(project => {
 
         const card = document.createElement("article");
 
-        card.className = "video-card";
+        card.className = "project-card";
 
-        const thumbnail = project.thumbnail
-            ? `<img src="${project.thumbnail}" alt="${project.title}">`
+        const thumbnailSource =
+            project.type === "video"
+                ? project.thumbnail
+                : project.media;
+
+        const thumbnail = thumbnailSource
+            ? `<img src="${thumbnailSource}" alt="">`
             : `<div class="thumbnail-placeholder">▶</div>`;
 
         card.innerHTML = `
@@ -516,36 +535,17 @@ function renderProjects() {
 
                 ${thumbnail}
 
-                <div class="play-icon">▶</div>
-
-            </div>
-
-            <div class="card-content">
-
-                <div class="card-title">
-                    ${project.title}
-                </div>
-
-                <div class="card-description">
-                    ${project.description}
-                </div>
-
-                <div class="card-footer">
-
-                    <span>PROJECT DEMO</span>
-
-                    <span class="watch">
-                        WATCH DEMO ↗
-                    </span>
-
-                </div>
+                ${project.type === "video"
+                    ? '<div class="play-icon">▶</div>'
+                    : ''
+                }
 
             </div>
 
         `;
 
         card.addEventListener("click", () => {
-            openVideo(project);
+            openMedia(project);
         });
 
         gallery.appendChild(card);
@@ -555,38 +555,81 @@ function renderProjects() {
 }
 
 
-/* ================================
-   VIDEO PLAYER
-================================ */
+/* FILTER BUTTONS */
+
+document.querySelectorAll(".filter").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        document.querySelectorAll(".filter").forEach(btn =>
+            btn.classList.remove("active")
+        );
+
+        button.classList.add("active");
+
+        currentFilter = button.dataset.filter;
+
+        renderProjects();
+
+    });
+
+});
+
+
+/* OPEN IMAGE OR VIDEO */
 
 const modal = document.getElementById("modal");
-const player = document.getElementById("mainPlayer");
+const modalMedia = document.getElementById("modalMedia");
 
-function openVideo(project) {
+function openMedia(project) {
 
-    document.getElementById("modalTitle").textContent =
-        project.title;
+    modalMedia.innerHTML = "";
 
-    document.getElementById("modalDescription").textContent =
-        project.description;
+    if (project.type === "video") {
 
-    player.src = project.video;
+        const video = document.createElement("video");
+
+        video.src = project.media;
+        video.controls = true;
+        video.autoplay = true;
+        video.playsInline = true;
+
+        modalMedia.appendChild(video);
+
+        video.play().catch(() => {});
+
+    } else {
+
+        const image = document.createElement("img");
+
+        image.src = project.media;
+        image.alt = "";
+        image.className = "modal-image";
+
+        modalMedia.appendChild(image);
+
+    }
 
     modal.classList.add("open");
 
     document.body.style.overflow = "hidden";
 
-    player.play().catch(() => {});
-
 }
 
-function closeVideo() {
 
-    player.pause();
+/* CLOSE MODAL */
 
-    player.removeAttribute("src");
+function closeModal() {
 
-    player.load();
+    const video = modalMedia.querySelector("video");
+
+    if (video) {
+        video.pause();
+        video.removeAttribute("src");
+        video.load();
+    }
+
+    modalMedia.innerHTML = "";
 
     modal.classList.remove("open");
 
@@ -594,26 +637,24 @@ function closeVideo() {
 
 }
 
-
-/* ================================
-   CLOSE EVENTS
-================================ */
-
 document.getElementById("closeModal")
-    .addEventListener("click", closeVideo);
+    .addEventListener("click", closeModal);
 
 modal.addEventListener("click", event => {
 
     if (event.target === modal) {
-        closeVideo();
+        closeModal();
     }
 
 });
 
 document.addEventListener("keydown", event => {
 
-    if (event.key === "Escape" && modal.classList.contains("open")) {
-        closeVideo();
+    if (
+        event.key === "Escape" &&
+        modal.classList.contains("open")
+    ) {
+        closeModal();
     }
 
 });
