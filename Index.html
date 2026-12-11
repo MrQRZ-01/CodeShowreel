@@ -1,0 +1,629 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CodeShowreel — Projects</title>
+
+<style>
+:root {
+    --bg: #090b10;
+    --surface: #11151d;
+    --surface-hover: #171d28;
+    --border: rgba(255,255,255,.09);
+    --text: #e8edf5;
+    --muted: #8993a3;
+    --accent: #38dccb;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+}
+
+/* HEADER */
+
+header {
+    max-width: 1250px;
+    margin: auto;
+    padding: 35px 30px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.header-label {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* MAIN */
+
+main {
+    max-width: 1250px;
+    margin: auto;
+    padding: 65px 30px;
+}
+
+.intro {
+    margin-bottom: 38px;
+}
+
+.intro h1 {
+    font-size: clamp(30px, 5vw, 46px);
+    letter-spacing: -1.5px;
+    margin-bottom: 13px;
+}
+
+.intro h1 span {
+    color: var(--accent);
+}
+
+.intro p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 600px;
+}
+
+/* SECTION TITLE */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.project-count {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* GALLERY */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.video-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: .25s;
+    animation: appear .5s ease both;
+}
+
+.video-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(56,220,203,.4);
+    background: var(--surface-hover);
+}
+
+.thumbnail {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #171c26;
+    overflow: hidden;
+}
+
+.thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .4s;
+}
+
+.video-card:hover .thumbnail img {
+    transform: scale(1.04);
+}
+
+.thumbnail-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background:
+        radial-gradient(circle at center, #26343c, #11151d 70%);
+    color: var(--accent);
+    font-size: 32px;
+}
+
+.play-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(0,0,0,.65);
+    border: 1px solid rgba(255,255,255,.3);
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 16px;
+    padding-left: 3px;
+    transition: .2s;
+}
+
+.video-card:hover .play-icon {
+    background: var(--accent);
+    color: #071010;
+}
+
+.card-content {
+    padding: 18px;
+}
+
+.card-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.card-description {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 17px;
+    padding-top: 13px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.watch {
+    color: var(--accent);
+}
+
+/* EMPTY STATE */
+
+.empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 65px 20px;
+    border: 1px dashed var(--border);
+    border-radius: 9px;
+    color: var(--muted);
+}
+
+/* MODAL */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(0,0,0,.88);
+    backdrop-filter: blur(12px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.modal.open {
+    display: flex;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 1050px;
+    background: #10141c;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    animation: modalIn .25s ease;
+}
+
+.modal-header {
+    padding: 18px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.modal-title {
+    font-size: 15px;
+}
+
+.close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+.modal video {
+    width: 100%;
+    max-height: 70vh;
+    display: block;
+    background: #000;
+}
+
+.modal-info {
+    padding: 17px 22px;
+}
+
+.modal-info p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 8px;
+    line-height: 1.7;
+}
+
+/* FOOTER */
+
+footer {
+    max-width: 1250px;
+    margin: auto;
+    padding: 25px 30px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 11px;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* ANIMATIONS */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes modalIn {
+    from {
+        opacity: 0;
+        transform: scale(.97);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 550px) {
+    header {
+        padding: 25px 18px;
+    }
+
+    .header-label {
+        display: none;
+    }
+
+    main {
+        padding: 45px 18px;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    footer {
+        padding: 20px 18px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">CODE<span>SHOWREEL</span></div>
+    <div class="header-label">
+        SOFTWARE & GAMEPLAY DEVELOPMENT
+    </div>
+</header>
+
+<main>
+
+    <section class="intro">
+        <h1>Project <span>Showcase.</span></h1>
+
+        <p>
+            A collection of practical development work,
+            gameplay systems and technical implementations.
+            Select a project to watch its demonstration.
+        </p>
+    </section>
+
+    <div class="section-heading">
+        <h2>All Projects</h2>
+        <span class="project-count" id="projectCount">
+            00 PROJECTS
+        </span>
+    </div>
+
+    <!-- PROJECT GALLERY -->
+
+    <div class="gallery" id="gallery"></div>
+
+</main>
+
+<!-- VIDEO PLAYER -->
+
+<div class="modal" id="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <div class="modal-title" id="modalTitle">
+                Project Title
+            </div>
+
+            <button class="close" id="closeModal">
+                &times;
+            </button>
+
+        </div>
+
+        <video id="mainPlayer" controls playsinline></video>
+
+        <div class="modal-info">
+            <p id="modalDescription"></p>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    <span>CODE SHOWREEL</span>
+    <span>DEVELOPMENT PORTFOLIO</span>
+</footer>
+
+<script>
+
+/* ================================
+   PROJECT DATABASE
+================================ */
+
+const projects = [
+
+    {
+        title: "Inventory System",
+        description: "Gameplay inventory implementation and item management.",
+        video: "Videos/UnrealEngine/inventory.mp4",
+        thumbnail: ""
+    },
+
+    {
+        title: "Interaction System",
+        description: "Object interaction and gameplay functionality.",
+        video: "Videos/UnrealEngine/interaction.mp4",
+        thumbnail: ""
+    },
+
+    {
+        title: "Gameplay Mechanics",
+        description: "Gameplay mechanics implemented using O3DE.",
+        video: "Videos/O3DE/gameplay.mp4",
+        thumbnail: ""
+    },
+
+    {
+        title: "C++ Development",
+        description: "Software development and C++ programming demonstration.",
+        video: "Videos/Cpp/example.mp4",
+        thumbnail: ""
+    },
+
+    {
+        title: "Lua Scripting",
+        description: "Gameplay logic and scripting implementation.",
+        video: "Videos/Lua/example.mp4",
+        thumbnail: ""
+    }
+
+];
+
+
+/* ================================
+   RENDER PROJECTS
+================================ */
+
+const gallery = document.getElementById("gallery");
+
+function renderProjects() {
+
+    gallery.innerHTML = "";
+
+    document.getElementById("projectCount").textContent =
+        `${String(projects.length).padStart(2, "0")} PROJECTS`;
+
+    if (projects.length === 0) {
+
+        gallery.innerHTML = `
+            <div class="empty-state">
+                No projects available yet.
+            </div>
+        `;
+
+        return;
+    }
+
+    projects.forEach((project) => {
+
+        const card = document.createElement("article");
+
+        card.className = "video-card";
+
+        const thumbnail = project.thumbnail
+            ? `<img src="${project.thumbnail}" alt="${project.title}">`
+            : `<div class="thumbnail-placeholder">▶</div>`;
+
+        card.innerHTML = `
+
+            <div class="thumbnail">
+
+                ${thumbnail}
+
+                <div class="play-icon">▶</div>
+
+            </div>
+
+            <div class="card-content">
+
+                <div class="card-title">
+                    ${project.title}
+                </div>
+
+                <div class="card-description">
+                    ${project.description}
+                </div>
+
+                <div class="card-footer">
+
+                    <span>PROJECT DEMO</span>
+
+                    <span class="watch">
+                        WATCH DEMO ↗
+                    </span>
+
+                </div>
+
+            </div>
+
+        `;
+
+        card.addEventListener("click", () => {
+            openVideo(project);
+        });
+
+        gallery.appendChild(card);
+
+    });
+
+}
+
+
+/* ================================
+   VIDEO PLAYER
+================================ */
+
+const modal = document.getElementById("modal");
+const player = document.getElementById("mainPlayer");
+
+function openVideo(project) {
+
+    document.getElementById("modalTitle").textContent =
+        project.title;
+
+    document.getElementById("modalDescription").textContent =
+        project.description;
+
+    player.src = project.video;
+
+    modal.classList.add("open");
+
+    document.body.style.overflow = "hidden";
+
+    player.play().catch(() => {});
+
+}
+
+function closeVideo() {
+
+    player.pause();
+
+    player.removeAttribute("src");
+
+    player.load();
+
+    modal.classList.remove("open");
+
+    document.body.style.overflow = "";
+
+}
+
+
+/* ================================
+   CLOSE EVENTS
+================================ */
+
+document.getElementById("closeModal")
+    .addEventListener("click", closeVideo);
+
+modal.addEventListener("click", event => {
+
+    if (event.target === modal) {
+        closeVideo();
+    }
+
+});
+
+document.addEventListener("keydown", event => {
+
+    if (event.key === "Escape" && modal.classList.contains("open")) {
+        closeVideo();
+    }
+
+});
+
+
+/* INITIALIZE */
+
+renderProjects();
+
+</script>
+
+</body>
+</html>
